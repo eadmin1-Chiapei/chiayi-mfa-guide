@@ -113,6 +113,15 @@ h1, h2, p, figure { margin: 0; }
 .instructions { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.75; }
 .instructions p + p { margin-top: 9px; }
 .instructions strong { font-weight: 800; color: var(--green); }
+.portal-link {
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: .55em; max-width: 100%;
+  padding: .37em .65em; border: 1px solid #becfb7; border-radius: 7px; background: #ebf0de;
+  color: var(--green); text-decoration-thickness: 1px; text-underline-offset: .17em;
+}
+.portal-link:hover { background: #dee9ca; }
+.portal-link span { font-size: .88em; overflow-wrap: anywhere; }
+.portal-route { color: var(--muted); font-size: .87em; }
+.instructions code { font: .91em Consolas, monospace; white-space: nowrap; }
 .note {
   margin-top: 20px; border-left: 3px solid #8d9d62; padding: 5px 0 5px 12px;
   font-size: 15px; line-height: 1.55; color: var(--muted);
@@ -255,11 +264,12 @@ dialog::backdrop { background: #132b25a6; }
   .step h2 { font-size: 26pt; line-height: 1.18; margin: 0 0 4mm; }
   .instructions { font-size: 12pt; line-height: 1.55; }
   .instructions p + p { margin-top: 2mm; }
+  .portal-link { padding: .22em .47em; }
   .note { font-size: 9.5pt; line-height: 1.45; margin-top: 3.5mm; padding-left: 2.5mm; }
   .step-visual { padding: 4mm 5mm; margin: 0 9mm; border-radius: 3mm; }
   .shot { box-shadow: none; border-radius: 2mm; }
   .shot img { max-height: 70mm; }
-  .step[data-page="3"] .shot img { max-height: 60mm; }
+  .step[data-page="3"] .shot img { max-height: 55mm; }
   figcaption { font-size: 8.5pt; line-height: 1.3; margin-top: 2.5mm; }
   .print-folio { position: absolute; bottom: 5mm; left: 9mm; right: 9mm; border-top: 1px solid var(--line); padding-top: 2mm; text-align: right; color: var(--muted); font-size: 8pt; }
 }
@@ -343,7 +353,7 @@ dialog::backdrop { background: #132b25a6; }
 <div class="step-copy">
 <div class="step-meta"><span class="step-number">步驟 5</span><span class="device desktop">電腦</span></div>
 <h2 tabindex="-1" id="step-5">登入員工入口網</h2>
-<div class="instructions"><p>回到登入頁，輸入<strong>自己的差勤系統帳號和密碼</strong>，再填入畫面當下顯示的<strong>驗證碼</strong>。</p><p>填完後點<strong>「登入」</strong>。</p></div>
+<div class="instructions"><p><a class="portal-link" href="https://sso.chiayi.gov.tw/" target="_blank" rel="noopener noreferrer" aria-label="員工入口網 sso.chiayi.gov.tw，另開分頁"><strong>員工入口網</strong> <span>sso.chiayi.gov.tw <span aria-hidden="true">↗</span></span></a></p><p><span class="portal-route">也可從校網的「教師專區」點選進入。感謝資訊組協助。</span></p><p><strong>帳號</strong>與差勤系統相同，例如 <code>CPES0000</code>。</p><p><strong>首次登入</strong>請洽資訊組取得初始密碼。</p><p>輸入帳號、密碼與<strong>驗證碼</strong>，再點<strong>「登入」</strong>。</p></div>
 
 </div>
 <figure class="step-visual">
